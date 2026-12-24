@@ -34,3 +34,11 @@ share/python-wheels/
 *.egg
 MANIFEST
 
+# Pipeline outputs, logs and containers
+results/
+.snakemake/
+.logs/
+Jobs/
+*.canimpute.out
+*.canimpute.err
+*.sif

@@ -5,7 +5,6 @@ import re
 import math
 import argparse
 import subprocess as sp
-import pandas as pd
 from io import StringIO
 
 from snakemake import io
@@ -31,6 +30,9 @@ def parse_sbatch_defaults(parsed):
     for keyval in [a.split("=") for a in d]:
         k = keyval[0].strip().strip("-")
         v = keyval[1].strip() if len(keyval) == 2 else None
+        # leave out options with no value (partition=), so the cluster default is used
+        if v == "":
+            continue
         args[k] = v
     return args
 
@@ -282,6 +284,8 @@ def _get_cluster_configuration(partition, constraints=None, memory=0):
     constraints, memory and cpus
 
     """
+    import pandas as pd
+
     if constraints:
         constraint_set = set(constraints.split(","))
     cmd = ["sinfo", "-e", "-o", "%all", "-p", partition]

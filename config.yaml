@@ -1,19 +1,17 @@
-date: 20240101
-sif: /path/to/slopi.sif
+sif: /path/to/canimpute.sif
 refs: cf4
-# this file should contain the absolute paths to the bams/crams to be used for imputation
-bam_list: /path/to/bams.list
+# this file should contain the absolute paths to the sample files to be used for imputation (bam/cram, fastq pairs, a single vcf/bcf, or one plink dataset)
+target_file_list: /path/to/file_list.list
 
-# canfan4 link map in container, if not using cf4, add your own link map here accessible in the container
+# canFam4 link map in container, if not using cf4, add your own link map here accessible in the container
 link_map: 
   cf4: /home/refgen/dog/canfam4/canFam4.linkage.map
 
 refgen:
   cf4:
-    name: cf4
     fasta: /home/refgen/dog/canfam4/canFam4.fa
     # phased reference for imputation
-    phased_pop: /path/to/phased.vcf
+    phased_pop: /path/to/phased.vcf.gz
     chroms:
       - chr1
       - chr2
@@ -53,4 +51,12 @@ refgen:
       - chr36
       - chr37
       - chr38
-      - chrX
+
+# sites with an imputation INFO score below this (or with no score) are left out of the filtered vcf
+info_threshold: 0.8
+
+# resources for each imputation job, lower these if your cluster rejects them (time in minutes)
+impute_chunk:
+  threads: 16
+  mem_mb: 128000
+  time: 1440

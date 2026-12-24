@@ -1,0 +1,10 @@
+name: snakemake
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  # the slurm profile uses --cluster, which was removed in snakemake 8
+  - snakemake-minimal>=7.19,<8
+  # newer versions of pulp break snakemake 7
+  - pulp<2.8

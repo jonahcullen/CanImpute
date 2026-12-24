@@ -1,0 +1,50 @@
+{
+    "convert_link_map": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.err"
+    },
+    "chunk_reference": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.err"
+    },
+    "split_reference": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.{wildcards.chunk_id}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.{wildcards.chunk_id}.err"
+    },
+    "impute_chunk": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.{wildcards.chunk_id}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.{wildcards.chunk_id}.err"
+    },
+    "ligate_single_chrom": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.err"
+    },
+    "filter_glimpse_chroms": {
+        "output": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/{wildcards.chrom}/%j.{rule}.err"
+    },
+    "concat_unfiltered": {
+        "output": ".logs/{rule}/{wildcards.ref}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/%j.{rule}.err"
+    },
+    "concat_filtered": {
+        "output": ".logs/{rule}/{wildcards.ref}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.ref}/%j.{rule}.err"
+    },
+    "align": {
+        "output": ".logs/{rule}/{wildcards.sample}/%j.{rule}.out",
+        "error": ".logs/{rule}/{wildcards.sample}/%j.{rule}.err"
+    },
+    "make_bam_list": {
+        "output": ".logs/{rule}/%j.{rule}.out",
+        "error": ".logs/{rule}/%j.{rule}.err"
+    },
+    "plink_to_vcf": {
+        "output": ".logs/{rule}/%j.{rule}.out",
+        "error": ".logs/{rule}/%j.{rule}.err"
+    },
+    "vcf_to_gl": {
+        "output": ".logs/{rule}/%j.{rule}.out",
+        "error": ".logs/{rule}/%j.{rule}.err"
+    }
+}
