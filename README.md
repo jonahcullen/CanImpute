@@ -5,7 +5,13 @@
 Due to the size of the included canine reference genomes and index files (and depending on your internet speed) this may take some time.
 
 ```
-singularity pull canimpute.sif docker://hexive/slopi:2.0
+wget https://s3.msi.umn.edu/slopi/sif/canimpute.sif
+```
+
+or pull it from Docker Hub instead:
+
+```
+singularity pull canimpute.sif docker://hexive/slopi:2.1
 ```
 
 **Set up Snakemake**
